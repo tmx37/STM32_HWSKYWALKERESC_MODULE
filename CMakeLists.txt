@@ -5,7 +5,7 @@ if(DEFINED LIB_PARENT_TARGET) # Use same target
   target_include_directories( ${LIB_PARENT_TARGET} PRIVATE include)
 
   target_sources( ${LIB_PARENT_TARGET} PRIVATE
-      src/Drv_HWSKYWALKER.c)
+      src/Drv_HwSkyWalker.c)
 
 else() # Create new target
 
@@ -33,7 +33,7 @@ else() # Create new target
 
     # Example configuration 
     add_library(${LIBRARY_NAME}_CFG STATIC
-      ${CMAKE_CURRENT_SOURCE_DIR}/cfg_ex/Drv_HWSKYWALKER_Cfg.c
+      ${CMAKE_CURRENT_SOURCE_DIR}/cfg_ex/Drv_HwSkyWalker_Cfg.c
     )
     target_include_directories(${LIBRARY_NAME}_CFG
       PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}/cfg_ex
@@ -45,7 +45,7 @@ else() # Create new target
 
   # add the library source files
   add_library(${LIBRARY_NAME} STATIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/Drv_HWSKYWALKER.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Drv_HwSkyWalker.c
     # ...
   )
 

@@ -71,11 +71,11 @@
         > Bring PWM value to bottom withing 3 seconds after Two Long and one short beeps
 */
 
-static Drv_HWSKYWALKER_Uart_TrasmitCB_t mUartTrasmitCB;
-static Drv_HWSKYWALKER_SetPwmCB_t mSetPwmCB;
-static Drv_HWSKYWALKER_DelayCB_t mDelayCB;
+static Drv_HwSkyWalker_Uart_TrasmitCB_t mUartTrasmitCB;
+static Drv_HwSkyWalker_SetPwmCB_t mSetPwmCB;
+static Drv_HwSkyWalker_DelayCB_t mDelayCB;
 
-GenUtl_Err_t Drv_HWSKYWALKER_Init(const Drv_HWSKYWALKER_Config_t *pConfigData)
+GenUtl_Err_t Drv_HwSkyWalker_Init(const Drv_HwSkyWalker_Config_t *pConfigData)
 {
 	mUartTrasmitCB = pConfigData->pfUartTrasmitCB;
 	mSetPwmCB = pConfigData->pfSetPwmCB;
@@ -83,13 +83,13 @@ GenUtl_Err_t Drv_HWSKYWALKER_Init(const Drv_HWSKYWALKER_Config_t *pConfigData)
 	return OUT_OK;
 }
 
-GenUtl_Err_t Drv_HWSKYWALKER_Test()
+GenUtl_Err_t Drv_HwSkyWalker_Test()
 {
     
     // Waiting startup procedure to end 
     // TODO: make an external fw with buttons driver to make esc configuration easy
     mDelayCB(2500);
-    mUartTrasmitCB("\r\n", strlen("\r\n"), DRV_HWSKYWALKER_UART_MAX_DELAY);
+    mUartTrasmitCB("\r\n", strlen("\r\n"), Drv_HwSkyWalker_UART_MAX_DELAY);
 
     // 65530 - 45880 = 19650;
     // x : 19650 = 1 : 100;
@@ -100,17 +100,17 @@ GenUtl_Err_t Drv_HWSKYWALKER_Test()
     uint8_t pwm_percent = 0;
 	mSetPwmCB((pwm_percent * 196) + 45880);
 
-    mUartTrasmitCB("Going up..",  strlen("Going up.."), DRV_HWSKYWALKER_UART_MAX_DELAY);
+    mUartTrasmitCB("Going up..",  strlen("Going up.."), Drv_HwSkyWalker_UART_MAX_DELAY);
     for(int i=45880; i<64879; i+=50) // from 70% (~45880) to 100% (~65530)
     {
 		mSetPwmCB(i);
       	mDelayCB(5);
     }
 
-    mUartTrasmitCB("\r\n", strlen("\r\n"), DRV_HWSKYWALKER_UART_MAX_DELAY);
+    mUartTrasmitCB("\r\n", strlen("\r\n"), Drv_HwSkyWalker_UART_MAX_DELAY);
     mDelayCB(2500);
 
-    mUartTrasmitCB("Going down..", strlen("Going down.."), DRV_HWSKYWALKER_UART_MAX_DELAY);
+    mUartTrasmitCB("Going down..", strlen("Going down.."), Drv_HwSkyWalker_UART_MAX_DELAY);
     for(int i=64879; i>45880; i-=50) // from 100% (~65530) to 70% (~45880) 
     {
 		mSetPwmCB(i);

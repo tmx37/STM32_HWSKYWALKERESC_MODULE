@@ -1,27 +1,27 @@
 /*
- * Drv_HWSKYWALKER_Cfg.c
+ * Drv_HwSkyWalker_Cfg.c
  *
  *  Created on: Mar 19, 2025
  *      Author: tmx37
  */
 
-#include "Drv_HWSKYWALKER_Cfg.h"
-#include "Drv_HWSKYWALKER.h"
+#include "Drv_HwSkyWalker_Cfg.h"
+#include "Drv_HwSkyWalker.h"
 
-static Drv_HWSKYWALKER_Config_t mConfigData;
+static Drv_HwSkyWalker_Config_t mConfigData;
 
 GenUtl_Err_t MockUartTrasmit(const uint8_t* pData, uint16_t Size, uint32_t Timeout);
 GenUtl_Err_t MockSetPwm(uint32_t Value);
 void MockDelay(uint32_t Delay);
 
 
-GenUtl_Err_t Drv_HWSKYWALKER_Cfg_Init()
+GenUtl_Err_t Drv_HwSkyWalker_Cfg_Init()
 {
     GenUtl_Err_t ErrCode;
     mConfigData.pfUartTrasmitCB = MockUartTrasmit;
     mConfigData.pfSetPwmCB = MockSetPwm;
     mConfigData.pfDelayCB = MockDelay;
-    ErrCode = Drv_HWSKYWALKER_Init(&mConfigData);
+    ErrCode = Drv_HwSkyWalker_Init(&mConfigData);
     return ErrCode;
 }
 
